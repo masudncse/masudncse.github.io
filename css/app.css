@@ -1,0 +1,509 @@
+/* Minimal app styles — Tailwind handles layout */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+:focus-visible {
+  outline: 2px solid #f5a623;
+  outline-offset: 2px;
+}
+
+/* Progressive enhancement: keep content visible without JS */
+html:not(.js) .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+html:not(.js) .p-item.hidden {
+  display: block !important;
+}
+
+html:not(.js) #loadMoreContainer {
+  display: none !important;
+}
+
+section[id],
+#main {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ---------- Interactive defaults ---------- */
+a[href],
+button,
+.portfolioFilter a,
+.portfolioFilter button,
+[role="button"],
+summary {
+  cursor: pointer;
+}
+
+button:disabled,
+a[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+a,
+button,
+.portfolioFilter a,
+.portfolioFilter button,
+.nav-link,
+.p-item,
+.theme-toggle {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* Brand / logo link */
+header a[href="#intro"]:hover {
+  color: #d48a00;
+}
+
+html.dark header a[href="#intro"]:hover {
+  color: #f5a623;
+}
+
+/* Nav links */
+.nav-link:hover {
+  transform: translateY(-1px);
+}
+
+.nav-link.is-active {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+html.dark .nav-link.is-active {
+  background-color: #1e293b;
+  color: #fff;
+}
+
+/* Standard button sizing */
+.btn-primary,
+.btn-accent,
+.btn-ghost,
+#loadMore,
+button[type="submit"] {
+  min-height: 2.75rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+/* Solid primary / dark buttons */
+.btn-primary:hover,
+a.rounded-full.bg-slate-900:hover,
+button.rounded-full.bg-slate-900:hover,
+a.rounded-xl.bg-slate-900:hover {
+  background-color: #1e293b;
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.45);
+  transform: translateY(-2px);
+}
+
+html.dark .btn-primary:hover,
+html.dark a.rounded-full.bg-slate-900:hover,
+html.dark button.rounded-full.bg-slate-900:hover,
+html.dark a.rounded-xl.bg-slate-900:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Accent CTA — keep dark text on amber for contrast */
+.btn-accent,
+button.bg-accent,
+a.bg-accent:not(.image-link) {
+  color: #0f172a !important;
+}
+
+/* Portfolio action icons always readable */
+.p-item .image-link,
+.p-item a[aria-label*="live" i],
+.p-item a[aria-label*="Open" i] {
+  color: #0f172a;
+}
+
+.p-item .image-link i,
+.p-item a[aria-label*="Open" i] i {
+  color: inherit;
+}
+
+.btn-accent:hover,
+a.bg-accent:hover,
+button.bg-accent:hover {
+  background-color: #fff4df;
+  color: #0f172a !important;
+  box-shadow: 0 12px 28px -14px rgba(245, 166, 35, 0.7);
+  transform: translateY(-2px);
+}
+
+/* Outline / ghost CTAs */
+.btn-ghost:hover,
+a.border.rounded-full:hover,
+button.border.rounded-full:hover,
+#loadMore:hover {
+  border-color: #f5a623;
+  box-shadow: 0 10px 22px -14px rgba(15, 23, 42, 0.35);
+  transform: translateY(-2px);
+}
+
+html.dark .btn-ghost:hover,
+html.dark a.border.rounded-full:hover,
+html.dark button.border.rounded-full:hover,
+html.dark #loadMore:hover {
+  border-color: #f5a623;
+  background-color: rgba(245, 166, 35, 0.12);
+}
+
+/* Icon / circular controls */
+.theme-toggle:hover,
+.toggleBtn:hover,
+a[aria-label].inline-flex.h-11:hover,
+a[aria-label].inline-flex.h-10:hover {
+  transform: translateY(-1px) scale(1.04);
+  border-color: #f5a623;
+  box-shadow: 0 8px 18px -12px rgba(245, 166, 35, 0.65);
+}
+
+/* Intro social icons — clear hover color change */
+#intro a[aria-label].rounded-full {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+#intro a[aria-label].rounded-full:hover,
+#intro a[aria-label].rounded-full:focus-visible {
+  background-color: #f5a623;
+  border-color: #f5a623;
+  color: #0f172a;
+  box-shadow: 0 10px 22px -12px rgba(245, 166, 35, 0.75);
+  transform: translateY(-2px) scale(1.06);
+}
+
+#intro a[aria-label].rounded-full:hover i,
+#intro a[aria-label].rounded-full:focus-visible i {
+  color: #0f172a;
+}
+
+#intro a[aria-label="GitHub"]:hover,
+#intro a[aria-label="GitHub"]:focus-visible {
+  background-color: #24292f;
+  border-color: #24292f;
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(36, 41, 47, 0.7);
+}
+
+#intro a[aria-label="GitHub"]:hover i,
+#intro a[aria-label="GitHub"]:focus-visible i {
+  color: #fff;
+}
+
+#intro a[aria-label="HackerRank"]:hover,
+#intro a[aria-label="HackerRank"]:focus-visible {
+  background-color: #00ea64;
+  border-color: #00ea64;
+  color: #0f172a;
+  box-shadow: 0 10px 22px -12px rgba(0, 234, 100, 0.65);
+}
+
+#intro a[aria-label="HackerRank"]:hover i,
+#intro a[aria-label="HackerRank"]:focus-visible i {
+  color: #0f172a;
+}
+
+#intro a[aria-label="Stack Overflow"]:hover,
+#intro a[aria-label="Stack Overflow"]:focus-visible {
+  background-color: #f48024;
+  border-color: #f48024;
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(244, 128, 36, 0.7);
+}
+
+#intro a[aria-label="Stack Overflow"]:hover i,
+#intro a[aria-label="Stack Overflow"]:focus-visible i {
+  color: #fff;
+}
+
+#intro a[aria-label="CodePen"]:hover,
+#intro a[aria-label="CodePen"]:focus-visible {
+  background-color: #000;
+  border-color: #000;
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.55);
+}
+
+#intro a[aria-label="CodePen"]:hover i,
+#intro a[aria-label="CodePen"]:focus-visible i {
+  color: #fff;
+}
+
+#intro a[aria-label="LinkedIn"]:hover,
+#intro a[aria-label="LinkedIn"]:focus-visible {
+  background-color: #0a66c2;
+  border-color: #0a66c2;
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(10, 102, 194, 0.7);
+}
+
+#intro a[aria-label="LinkedIn"]:hover i,
+#intro a[aria-label="LinkedIn"]:focus-visible i {
+  color: #fff;
+}
+
+/* Text / content links in body */
+main a[href^="mailto"]:hover,
+main a[href^="tel"]:hover,
+main a.underline-offset-2:hover {
+  color: #d48a00;
+  text-decoration: underline;
+}
+
+html.dark main a[href^="mailto"]:hover,
+html.dark main a[href^="tel"]:hover,
+html.dark main a.underline-offset-2:hover {
+  color: #f5a623;
+}
+
+/* Skill / profile chips */
+#skill a.rounded-full:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 20px -12px rgba(15, 23, 42, 0.4);
+}
+
+/* Portfolio filter chips */
+.portfolioFilter a,
+.portfolioFilter button {
+  cursor: pointer;
+}
+
+.portfolioFilter a:hover,
+.portfolioFilter button:hover {
+  transform: translateY(-1px);
+  border-color: #f5a623 !important;
+  box-shadow: 0 8px 16px -12px rgba(245, 166, 35, 0.55);
+}
+
+.portfolioFilter a.current,
+.portfolioFilter button.current {
+  background-color: #0f172a !important;
+  color: #fff !important;
+  border-color: #0f172a !important;
+}
+
+html.dark .portfolioFilter a.current,
+html.dark .portfolioFilter button.current {
+  background-color: #fff !important;
+  color: #0f172a !important;
+  border-color: #fff !important;
+}
+
+html.dark .portfolioFilter a:not(.current),
+html.dark .portfolioFilter button:not(.current) {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  border-color: #334155;
+}
+
+/* Portfolio cards */
+.p-item {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.35s ease;
+}
+
+.p-item:hover {
+  transform: translateY(-4px);
+  border-color: #f5a623;
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.45);
+}
+
+html.dark .p-item:hover {
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+}
+
+.p-item.is-entering {
+  animation: itemIn 0.4s ease both;
+}
+
+/* Experience / education / case study cards */
+.section article.reveal {
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.section article.reveal.is-visible:hover {
+  transform: translateY(-3px);
+  border-color: #f5a623;
+  box-shadow: 0 16px 32px -22px rgba(15, 23, 42, 0.35);
+}
+
+.case-study dt {
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Drawer ---------- */
+body.drawer-open {
+  overflow: hidden;
+}
+
+.navigation-section:not(.hidden) {
+  display: block;
+}
+
+.navigation-section .drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+}
+
+.navigation-section.is-open .drawer-panel {
+  transform: translateX(0);
+}
+
+/* ---------- Form feedback ---------- */
+.field-error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+.form-status[hidden] {
+  display: none !important;
+}
+
+.form-status.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.form-status.is-success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+html.dark .form-status.is-error {
+  border-color: #7f1d1d;
+  background: #450a0a;
+  color: #fecaca;
+}
+
+html.dark .form-status.is-success {
+  border-color: #14532d;
+  background: #052e16;
+  color: #bbf7d0;
+}
+
+.field-hint {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #b91c1c;
+}
+
+html.dark .field-hint {
+  color: #fecaca;
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.reveal-left {
+  transform: translateX(-24px);
+}
+
+.reveal.reveal-right {
+  transform: translateX(24px);
+}
+
+.reveal.reveal-scale {
+  transform: translateY(12px) scale(0.96);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mfp-bg {
+  background: #0f172a;
+  opacity: 0.85;
+}
+
+.mfp-image-holder .mfp-close,
+.mfp-iframe-holder .mfp-close {
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .p-item.is-entering,
+  .p-item:hover,
+  .section article.reveal.is-visible:hover,
+  a.rounded-full:hover,
+  button:hover,
+  .nav-link:hover {
+    transform: none !important;
+  }
+
+  .navigation-section .drawer-panel {
+    transition: none;
+  }
+}

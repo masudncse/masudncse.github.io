@@ -1,219 +1,426 @@
 (function ($) {
-  ("use strict");
+  "use strict";
 
-  // MAGNIFIC POPUP
-  $(".image-link").magnificPopup({ type: "image" });
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var prefersReducedMotion = motionQuery.matches;
+  var scrollDuration = prefersReducedMotion ? 0 : 500;
+  var INITIAL_VISIBLE = 6;
+  var LOAD_MORE_BATCH = 6;
+  var activePortfolioFilter = "*";
 
-  // LINE PROGRESS BAR
-  enableLineProgress();
+  if (typeof motionQuery.addEventListener === "function") {
+    motionQuery.addEventListener("change", function (event) {
+      prefersReducedMotion = event.matches;
+      scrollDuration = prefersReducedMotion ? 0 : 500;
+    });
+  }
 
-  // RADIAL PROGRESS BAR
-  enableRadialProgress();
+  // Theme: light / dark
+  function isDark() {
+    return document.documentElement.classList.contains("dark");
+  }
 
-  // ACCORDIAN
-  panelAccordian();
+  function syncThemeToggle() {
+    var dark = isDark();
+    $(".theme-toggle").attr("aria-pressed", dark ? "true" : "false");
+    $(".theme-icon-moon").toggleClass("hidden", dark);
+    $(".theme-icon-sun").toggleClass("hidden", !dark);
+  }
 
-  $('a[href="#"]').on("click", function (event) {
-    return;
+  function setTheme(mode) {
+    var dark = mode === "dark";
+    document.documentElement.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch (e) {}
+    syncThemeToggle();
+  }
+
+  syncThemeToggle();
+  $(document).on("click", ".theme-toggle", function () {
+    setTheme(isDark() ? "light" : "dark");
   });
 
-  setTimeout(function () {
-    $(".navigation-section").css("display", "flex");
-  }, 500);
-
-  $(".toggleBtn").on("click", function (event) {
-    $(".navigation-section").toggleClass("toggleClass");
-  });
-
-  // Add smooth scrolling to all links
-  $(".nav-link").on("click", function (event) {
-    // Make sure this.hash has a value before overriding default behavior
-    if (this.hash !== "") {
-      // Prevent default anchor click behavior
-      event.preventDefault();
-
-      // Store hash
-      var hash = this.hash;
-
-      // Using jQuery's animate() method to add smooth page scroll
-      // The optional number (800) specifies the number of milliseconds it takes to scroll to the specified area
-      $("html, body").animate(
-        {
-          scrollTop: $(hash).offset().top,
+  // Magnific Popup — pass nearby image alt as title when available
+  if ($.fn.magnificPopup) {
+    $(".image-link").magnificPopup({
+      type: "image",
+      image: {
+        titleSrc: function (item) {
+          var $link = item.el;
+          var labelledBy = $link.attr("aria-label");
+          if (labelledBy) {
+            return labelledBy.replace(/^Preview\s+/i, "");
+          }
+          var $img = $link
+            .closest(".p-item, .case-study")
+            .find("img")
+            .first();
+          return $img.attr("alt") || "";
         },
-        800,
+      },
+    });
+  }
+
+  // Mobile drawer
+  var $drawer = $(".navigation-section");
+  var $toggleBtns = $(".toggleBtn");
+  var $menuOpenBtn = $('button.toggleBtn[aria-controls="mobile-drawer"]');
+  var lastFocusedBeforeDrawer = null;
+
+  function getDrawerFocusables() {
+    return $drawer
+      .find(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+      )
+      .filter(":visible");
+  }
+
+  function syncMenuOpenLabel(open) {
+    $menuOpenBtn.attr("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  function setDrawer(open) {
+    if (open) {
+      lastFocusedBeforeDrawer = document.activeElement;
+      $drawer.removeClass("hidden").attr("aria-hidden", "false");
+      // force reflow so transition runs
+      void $drawer[0].offsetWidth;
+      $drawer.addClass("is-open");
+      $("body").addClass("drawer-open");
+      $toggleBtns.attr("aria-expanded", "true");
+      syncMenuOpenLabel(true);
+      window.setTimeout(function () {
+        var $focusables = getDrawerFocusables();
+        if ($focusables.length) {
+          $focusables.first().trigger("focus");
+        }
+      }, prefersReducedMotion ? 0 : 50);
+    } else {
+      $drawer.removeClass("is-open");
+      $("body").removeClass("drawer-open");
+      $toggleBtns.attr("aria-expanded", "false");
+      syncMenuOpenLabel(false);
+      window.setTimeout(
         function () {
-          // Add hash (#) to URL when done scrolling (default click behavior)
-          window.location.hash = hash;
-        }
-      );
-    } // End if
-  });
-
-  if ($.isFunction($.fn.fluidbox)) {
-    $("a").fluidbox();
-  }
-
-  var countCounterUp = 0;
-
-  var a = 0;
-
-  countCounterUp = enableCounterUp(countCounterUp);
-
-  $(window).on("scroll", function () {
-    countCounterUp = enableCounterUp(countCounterUp);
-  });
-})(jQuery);
-
-function panelAccordian() {
-  var panelTitle = $(".panel-title");
-  panelTitle.on("click", function () {
-    $(".panel-title").removeClass("active");
-    $(this).toggleClass("active");
-  });
-}
-
-function enableRadialProgress() {
-  $(".radial-progress").each(function () {
-    var $this = $(this),
-      progPercent = $this.data("prog-percent");
-
-    var bar = new ProgressBar.Circle(this, {
-      color: "#aaa",
-      strokeWidth: 3,
-      trailWidth: 1,
-      easing: "easeInOut",
-      duration: 1400,
-      text: {},
-      from: { color: "#aaa", width: 1 },
-      to: { color: "#FEAE01", width: 3 },
-      // Set default step function for all animate calls
-      step: function (state, circle) {
-        circle.path.setAttribute("stroke", state.color);
-        circle.path.setAttribute("stroke-width", state.width);
-
-        var value = Math.round(circle.value() * 100);
-        if (value === 0) {
-          circle.setText("");
-        } else {
-          circle.setText(value);
-        }
-      },
-    });
-
-    $(this).waypoint(
-      function () {
-        bar.animate(progPercent);
-      },
-      { offset: "90%" }
-    );
-  });
-}
-
-function enableLineProgress() {
-  $(".line-progress").each(function () {
-    var $this = $(this),
-      progPercent = $this.data("prog-percent");
-
-    var bar = new ProgressBar.Line(this, {
-      strokeWidth: 1,
-      easing: "easeInOut",
-      duration: 1400,
-      color: "#FEAE01",
-      trailColor: "#eee",
-      trailWidth: 1,
-      svgStyle: { width: "100%", height: "100%" },
-      text: {
-        style: {},
-      },
-      from: { color: "#FFEA82" },
-      to: { color: "#ED6A5A" },
-      step: (state, bar) => {
-        bar.setText(Math.round(bar.value() * 100) + " %");
-      },
-    });
-
-    $(this).waypoint(
-      function () {
-        bar.animate(progPercent);
-      },
-      { offset: "90%" }
-    );
-  });
-}
-
-function enableCounterUp(a) {
-  var counterElement;
-
-  if (isExists("#counter")) {
-    counterElement = $("#counter");
-  } else {
-    return;
-  }
-
-  var oTop = $("#counter").offset().top - window.innerHeight;
-  if (a == 0 && $(window).scrollTop() > oTop) {
-    $(".counter-value").each(function () {
-      var $this = $(this),
-        countDuration = $this.data("duration"),
-        countTo = $this.attr("data-count");
-      $({
-        countNum: $this.text(),
-      }).animate(
-        {
-          countNum: countTo,
+          if (!$drawer.hasClass("is-open")) {
+            $drawer.addClass("hidden").attr("aria-hidden", "true");
+            if (
+              lastFocusedBeforeDrawer &&
+              typeof lastFocusedBeforeDrawer.focus === "function"
+            ) {
+              lastFocusedBeforeDrawer.focus();
+            }
+          }
         },
-        {
-          duration: countDuration,
-          easing: "swing",
-          step: function () {
-            $this.text(Math.floor(this.countNum));
-          },
-          complete: function () {
-            $this.text(this.countNum);
-          },
-        }
+        prefersReducedMotion ? 0 : 350
       );
-    });
-    a = 1;
-  }
-
-  return a;
-}
-
-function isExists(elem) {
-  if ($(elem).length > 0) {
-    return true;
-  }
-  return false;
-}
-
-// filter
-$(function () {
-  $(".portfolioFilter > a").on("click", function (e) {
-    e.preventDefault();
-    $("#portfolio .p-item").hide();
-    $($(this).first().data("filter")).each(function () {
-      $(this).slideDown();
-    });
-  });
-});
-
-// load more
-$(function () {
-  $("#portfolio .p-item").slice(0, 16).show();
-
-  $("#loadMore").on("click", function (e) {
-    e.preventDefault();
-    $("#portfolio .p-item:hidden").slice(0, 4).slideDown();
-    if ($("#portfolio .p-item:hidden").length == 0) {
-      $("#loadMoreContainer").fadeOut("slow");
     }
-    $("html,body").animate(
-      {
-        scrollTop: $(this).offset().top - 220,
-      },
-      1500
+  }
+
+  $toggleBtns.on("click", function () {
+    setDrawer(!$drawer.hasClass("is-open"));
+  });
+
+  $drawer.on("click", "[data-close-drawer]", function () {
+    setDrawer(false);
+  });
+
+  $(document).on("keydown", function (event) {
+    if (!$drawer.hasClass("is-open")) {
+      return;
+    }
+
+    if (event.key === "Escape") {
+      setDrawer(false);
+      return;
+    }
+
+    if (event.key !== "Tab") {
+      return;
+    }
+
+    var $focusables = getDrawerFocusables();
+    if (!$focusables.length) {
+      return;
+    }
+
+    var first = $focusables[0];
+    var last = $focusables[$focusables.length - 1];
+    var active = document.activeElement;
+
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  // Smooth scroll for in-page nav
+  $(".nav-link").on("click", function (event) {
+    var hash = this.hash;
+    if (!hash) {
+      return;
+    }
+    var $target = $(hash);
+    if (!$target.length) {
+      return;
+    }
+    event.preventDefault();
+    setDrawer(false);
+    $("html, body").animate(
+      { scrollTop: $target.offset().top - 72 },
+      scrollDuration,
+      function () {
+        window.location.hash = hash;
+      }
     );
   });
-});
+
+  function animateItems($items) {
+    $items.removeClass("is-entering");
+    if (prefersReducedMotion) {
+      return;
+    }
+    $items.each(function (index) {
+      var el = this;
+      el.style.setProperty("--reveal-delay", Math.min(index, 8) * 45 + "ms");
+      // reflow then animate
+      void el.offsetWidth;
+      $(el).addClass("is-entering");
+    });
+  }
+
+  function getFilteredItems(filter) {
+    var $items = $("#portfolio .p-item");
+    if (!filter || filter === "*") {
+      return $items;
+    }
+    return $items.filter(filter);
+  }
+
+  function syncLoadMoreVisibility($pool) {
+    if ($pool.filter(":hidden").length > 0) {
+      $("#loadMoreContainer").show();
+    } else {
+      $("#loadMoreContainer").hide();
+    }
+  }
+
+  function applyPortfolioFilter(filter) {
+    activePortfolioFilter = filter || "*";
+    var $all = $("#portfolio .p-item");
+    var $pool = getFilteredItems(activePortfolioFilter);
+    $all.hide();
+    var $initial = $pool.slice(0, INITIAL_VISIBLE).show();
+    animateItems($initial);
+    syncLoadMoreVisibility($pool);
+  }
+
+  // Portfolio filter
+  var $filterControls = $(".portfolioFilter").find("[data-filter]");
+
+  function setFilterActive($control) {
+    $filterControls.removeClass("current").attr("aria-pressed", "false");
+    $control.addClass("current").attr("aria-pressed", "true");
+  }
+
+  $filterControls.on("click", function (event) {
+    event.preventDefault();
+    var $control = $(this);
+    var filter = $control.data("filter");
+    setFilterActive($control);
+    applyPortfolioFilter(filter);
+  });
+
+  // Initial view + Load more (respects active filter)
+  applyPortfolioFilter("*");
+
+  $("#loadMore").on("click", function (event) {
+    event.preventDefault();
+    var $pool = getFilteredItems(activePortfolioFilter);
+    var $next = $pool.filter(":hidden").slice(0, LOAD_MORE_BATCH);
+    $next.show();
+    animateItems($next);
+    syncLoadMoreVisibility($pool);
+  });
+
+  // Contact form: validate + open mailto (static-site friendly)
+  var $contactForm = $("#contact-form");
+  var $formStatus = $("#contact-form-status");
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function clearFieldErrors() {
+    $contactForm.find(".field-error").removeClass("field-error");
+    $contactForm.find(".field-hint").remove();
+    $contactForm.find("[aria-invalid]").removeAttr("aria-invalid");
+  }
+
+  function showFieldError($field, message) {
+    $field.addClass("field-error").attr("aria-invalid", "true");
+    $("<p>")
+      .addClass("field-hint")
+      .attr("role", "alert")
+      .text(message)
+      .insertAfter($field);
+  }
+
+  function setFormStatus(type, message) {
+    if (!$formStatus.length) {
+      return;
+    }
+    $formStatus
+      .removeClass("is-error is-success")
+      .addClass(type === "success" ? "is-success" : "is-error")
+      .text(message)
+      .prop("hidden", false);
+  }
+
+  $contactForm.on("input change", "input, textarea", function () {
+    var $field = $(this);
+    $field.removeClass("field-error").removeAttr("aria-invalid");
+    $field.next(".field-hint").remove();
+    if (
+      $formStatus.hasClass("is-error") &&
+      !$contactForm.find("[aria-invalid='true']").length
+    ) {
+      $formStatus.prop("hidden", true).removeClass("is-error is-success").text("");
+    }
+  });
+
+  $contactForm.on("submit", function (event) {
+    event.preventDefault();
+    clearFieldErrors();
+
+    var $name = $("#contact-name");
+    var $email = $("#contact-email");
+    var $phone = $("#contact-phone");
+    var $comment = $("#contact-comment");
+    var name = $.trim($name.val() || "");
+    var email = $.trim($email.val() || "");
+    var phone = $.trim($phone.val() || "");
+    var comment = $.trim($comment.val() || "");
+    var valid = true;
+    var firstInvalid = null;
+
+    if (!name) {
+      showFieldError($name, "Please enter your name.");
+      valid = false;
+      firstInvalid = firstInvalid || $name[0];
+    }
+    if (!email) {
+      showFieldError($email, "Please enter your email.");
+      valid = false;
+      firstInvalid = firstInvalid || $email[0];
+    } else if (!emailPattern.test(email)) {
+      showFieldError($email, "Please enter a valid email address.");
+      valid = false;
+      firstInvalid = firstInvalid || $email[0];
+    }
+    if (!comment) {
+      showFieldError($comment, "Please enter a short message.");
+      valid = false;
+      firstInvalid = firstInvalid || $comment[0];
+    }
+
+    if (!valid) {
+      setFormStatus(
+        "error",
+        "Please fix the highlighted fields and try again."
+      );
+      if (firstInvalid) {
+        firstInvalid.focus();
+      }
+      return;
+    }
+
+    var subject = encodeURIComponent("Portfolio contact from " + name);
+    var body = encodeURIComponent(
+      "Name: " +
+        name +
+        "\nEmail: " +
+        email +
+        (phone ? "\nPhone: " + phone : "") +
+        "\n\n" +
+        comment
+    );
+    var mailto =
+      "mailto:masud.ncse@gmail.com?subject=" + subject + "&body=" + body;
+
+    setFormStatus(
+      "success",
+      "Looks good — opening your email app to send the message. If nothing opens, email masud.ncse@gmail.com directly."
+    );
+
+    window.location.href = mailto;
+  });
+
+  // Active nav state while scrolling
+  var sectionIds = [
+    "intro",
+    "portfolio",
+    "about",
+    "skill",
+    "experience",
+    "education",
+    "contact",
+  ];
+
+  function updateActiveNav() {
+    var scrollPos = $(window).scrollTop() + 96;
+    var current = sectionIds[0];
+    sectionIds.forEach(function (id) {
+      var $section = $("#" + id);
+      if ($section.length && $section.offset().top <= scrollPos) {
+        current = id;
+      }
+    });
+    $(".nav-link").removeClass("is-active");
+    $('.nav-link[href="#' + current + '"]').addClass("is-active");
+  }
+
+  updateActiveNav();
+  $(window).on("scroll", updateActiveNav);
+
+  // Reveal on scroll (sections + cards) with light stagger
+  var revealEls = document.querySelectorAll(".reveal");
+  if (prefersReducedMotion) {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  } else if ("IntersectionObserver" in window) {
+    var staggerGroups = new WeakMap();
+    var observer = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) {
+            return;
+          }
+          var el = entry.target;
+          var parent = el.parentElement;
+          var index = staggerGroups.get(parent) || 0;
+          el.style.setProperty("--reveal-delay", Math.min(index, 7) * 70 + "ms");
+          staggerGroups.set(parent, index + 1);
+          el.classList.add("is-visible");
+          obs.unobserve(el);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -48px 0px" }
+    );
+    revealEls.forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
+  // Footer year safety
+  var yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+})(jQuery);
