@@ -4,6 +4,7 @@
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var prefersReducedMotion = motionQuery.matches;
   var scrollDuration = prefersReducedMotion ? 0 : 500;
+  var INITIAL_CASE_STUDIES = 2;
   var INITIAL_VISIBLE = 6;
   var LOAD_MORE_BATCH = 6;
   var activePortfolioFilter = "*";
@@ -233,6 +234,32 @@
     var filter = $control.data("filter");
     setFilterActive($control);
     applyPortfolioFilter(filter);
+  });
+
+  // Case studies: show first 2 initially + Load more for the rest
+  var $caseStudies = $("#case-studies-grid .case-study");
+  var $loadMoreCaseStudiesContainer = $("#loadMoreCaseStudiesContainer");
+
+  function syncCaseStudiesLoadMore() {
+    if ($caseStudies.filter(":hidden").length > 0) {
+      $loadMoreCaseStudiesContainer.show();
+    } else {
+      $loadMoreCaseStudiesContainer.hide();
+    }
+  }
+
+  if ($caseStudies.length) {
+    $caseStudies.removeClass("hidden").hide();
+    $caseStudies.slice(0, INITIAL_CASE_STUDIES).show();
+    syncCaseStudiesLoadMore();
+  }
+
+  $("#loadMoreCaseStudies").on("click", function (event) {
+    event.preventDefault();
+    var $remaining = $caseStudies.filter(":hidden");
+    $remaining.show().addClass("is-visible");
+    animateItems($remaining);
+    syncCaseStudiesLoadMore();
   });
 
   // Initial view + Load more (respects active filter)
