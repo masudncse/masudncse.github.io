@@ -1,219 +1,246 @@
 (function ($) {
-  ("use strict");
+  "use strict";
 
-  // MAGNIFIC POPUP
-  $(".image-link").magnificPopup({ type: "image" });
+  var prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  var scrollDuration = prefersReducedMotion ? 0 : 500;
 
-  // LINE PROGRESS BAR
-  enableLineProgress();
+  // Theme: light / dark
+  function isDark() {
+    return document.documentElement.classList.contains("dark");
+  }
 
-  // RADIAL PROGRESS BAR
-  enableRadialProgress();
+  function syncThemeToggle() {
+    var dark = isDark();
+    $(".theme-toggle").attr("aria-pressed", dark ? "true" : "false");
+    $(".theme-icon-moon").toggleClass("hidden", dark);
+    $(".theme-icon-sun").toggleClass("hidden", !dark);
+  }
 
-  // ACCORDIAN
-  panelAccordian();
+  function setTheme(mode) {
+    var dark = mode === "dark";
+    document.documentElement.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch (e) {}
+    syncThemeToggle();
+  }
 
-  $('a[href="#"]').on("click", function (event) {
-    return;
+  syncThemeToggle();
+  $(document).on("click", ".theme-toggle", function () {
+    setTheme(isDark() ? "light" : "dark");
   });
 
-  setTimeout(function () {
-    $(".navigation-section").css("display", "flex");
-  }, 500);
+  // Magnific Popup
+  if ($.fn.magnificPopup) {
+    $(".image-link").magnificPopup({ type: "image" });
+  }
 
-  $(".toggleBtn").on("click", function (event) {
-    $(".navigation-section").toggleClass("toggleClass");
-  });
+  // Mobile drawer
+  var $drawer = $(".navigation-section");
+  var $toggleBtns = $(".toggleBtn");
 
-  // Add smooth scrolling to all links
-  $(".nav-link").on("click", function (event) {
-    // Make sure this.hash has a value before overriding default behavior
-    if (this.hash !== "") {
-      // Prevent default anchor click behavior
-      event.preventDefault();
-
-      // Store hash
-      var hash = this.hash;
-
-      // Using jQuery's animate() method to add smooth page scroll
-      // The optional number (800) specifies the number of milliseconds it takes to scroll to the specified area
-      $("html, body").animate(
-        {
-          scrollTop: $(hash).offset().top,
-        },
-        800,
+  function setDrawer(open) {
+    if (open) {
+      $drawer.removeClass("hidden").attr("aria-hidden", "false");
+      // force reflow so transition runs
+      void $drawer[0].offsetWidth;
+      $drawer.addClass("is-open");
+      $("body").addClass("drawer-open");
+      $toggleBtns.attr("aria-expanded", "true");
+    } else {
+      $drawer.removeClass("is-open");
+      $("body").removeClass("drawer-open");
+      $toggleBtns.attr("aria-expanded", "false");
+      window.setTimeout(
         function () {
-          // Add hash (#) to URL when done scrolling (default click behavior)
-          window.location.hash = hash;
-        }
-      );
-    } // End if
-  });
-
-  if ($.isFunction($.fn.fluidbox)) {
-    $("a").fluidbox();
-  }
-
-  var countCounterUp = 0;
-
-  var a = 0;
-
-  countCounterUp = enableCounterUp(countCounterUp);
-
-  $(window).on("scroll", function () {
-    countCounterUp = enableCounterUp(countCounterUp);
-  });
-})(jQuery);
-
-function panelAccordian() {
-  var panelTitle = $(".panel-title");
-  panelTitle.on("click", function () {
-    $(".panel-title").removeClass("active");
-    $(this).toggleClass("active");
-  });
-}
-
-function enableRadialProgress() {
-  $(".radial-progress").each(function () {
-    var $this = $(this),
-      progPercent = $this.data("prog-percent");
-
-    var bar = new ProgressBar.Circle(this, {
-      color: "#aaa",
-      strokeWidth: 3,
-      trailWidth: 1,
-      easing: "easeInOut",
-      duration: 1400,
-      text: {},
-      from: { color: "#aaa", width: 1 },
-      to: { color: "#FEAE01", width: 3 },
-      // Set default step function for all animate calls
-      step: function (state, circle) {
-        circle.path.setAttribute("stroke", state.color);
-        circle.path.setAttribute("stroke-width", state.width);
-
-        var value = Math.round(circle.value() * 100);
-        if (value === 0) {
-          circle.setText("");
-        } else {
-          circle.setText(value);
-        }
-      },
-    });
-
-    $(this).waypoint(
-      function () {
-        bar.animate(progPercent);
-      },
-      { offset: "90%" }
-    );
-  });
-}
-
-function enableLineProgress() {
-  $(".line-progress").each(function () {
-    var $this = $(this),
-      progPercent = $this.data("prog-percent");
-
-    var bar = new ProgressBar.Line(this, {
-      strokeWidth: 1,
-      easing: "easeInOut",
-      duration: 1400,
-      color: "#FEAE01",
-      trailColor: "#eee",
-      trailWidth: 1,
-      svgStyle: { width: "100%", height: "100%" },
-      text: {
-        style: {},
-      },
-      from: { color: "#FFEA82" },
-      to: { color: "#ED6A5A" },
-      step: (state, bar) => {
-        bar.setText(Math.round(bar.value() * 100) + " %");
-      },
-    });
-
-    $(this).waypoint(
-      function () {
-        bar.animate(progPercent);
-      },
-      { offset: "90%" }
-    );
-  });
-}
-
-function enableCounterUp(a) {
-  var counterElement;
-
-  if (isExists("#counter")) {
-    counterElement = $("#counter");
-  } else {
-    return;
-  }
-
-  var oTop = $("#counter").offset().top - window.innerHeight;
-  if (a == 0 && $(window).scrollTop() > oTop) {
-    $(".counter-value").each(function () {
-      var $this = $(this),
-        countDuration = $this.data("duration"),
-        countTo = $this.attr("data-count");
-      $({
-        countNum: $this.text(),
-      }).animate(
-        {
-          countNum: countTo,
+          if (!$drawer.hasClass("is-open")) {
+            $drawer.addClass("hidden").attr("aria-hidden", "true");
+          }
         },
+        prefersReducedMotion ? 0 : 350
+      );
+    }
+  }
+
+  $toggleBtns.on("click", function () {
+    setDrawer(!$drawer.hasClass("is-open"));
+  });
+
+  $drawer.on("click", "[data-close-drawer]", function () {
+    setDrawer(false);
+  });
+
+  $(document).on("keydown", function (event) {
+    if (event.key === "Escape" && $drawer.hasClass("is-open")) {
+      setDrawer(false);
+    }
+  });
+
+  // Smooth scroll for in-page nav
+  $(".nav-link").on("click", function (event) {
+    var hash = this.hash;
+    if (!hash) {
+      return;
+    }
+    var $target = $(hash);
+    if (!$target.length) {
+      return;
+    }
+    event.preventDefault();
+    setDrawer(false);
+    $("html, body").animate({ scrollTop: $target.offset().top - 72 }, scrollDuration, function () {
+      window.location.hash = hash;
+    });
+  });
+
+  function animateItems($items) {
+    $items.removeClass("is-entering");
+    if (prefersReducedMotion) {
+      return;
+    }
+    $items.each(function (index) {
+      var el = this;
+      el.style.setProperty("--reveal-delay", Math.min(index, 8) * 45 + "ms");
+      // reflow then animate
+      void el.offsetWidth;
+      $(el).addClass("is-entering");
+    });
+  }
+
+  // Portfolio filter
+  function setFilterActive($link) {
+    $(".portfolioFilter > a").removeClass("current");
+    $link.addClass("current");
+  }
+
+  $(".portfolioFilter > a").on("click", function (event) {
+    event.preventDefault();
+    var $link = $(this);
+    var filter = $link.data("filter");
+    setFilterActive($link);
+
+    var $items = $("#portfolio .p-item");
+    $items.hide();
+
+    if (filter === "*" || filter === undefined) {
+      var $initial = $items.slice(0, 16).show();
+      animateItems($initial);
+      if ($items.length > 16) {
+        $("#loadMoreContainer").show();
+      } else {
+        $("#loadMoreContainer").hide();
+      }
+    } else {
+      var $matched = $items.filter(filter).show();
+      animateItems($matched);
+      $("#loadMoreContainer").hide();
+    }
+  });
+
+  // Load more
+  $("#portfolio .p-item").hide();
+  var $firstBatch = $("#portfolio .p-item").slice(0, 16).show();
+  animateItems($firstBatch);
+
+  $("#loadMore").on("click", function (event) {
+    event.preventDefault();
+    var $next = $("#portfolio .p-item:hidden").slice(0, 4);
+    if (prefersReducedMotion) {
+      $next.show();
+    } else {
+      $next.show();
+      animateItems($next);
+    }
+    if ($("#portfolio .p-item:hidden").length === 0) {
+      $("#loadMoreContainer").fadeOut("fast");
+    }
+  });
+
+  // Counters
+  var counterDone = false;
+
+  function enableCounterUp() {
+    if (counterDone || !$("#counter").length) {
+      return;
+    }
+    var offsetTop = $("#counter").offset().top - window.innerHeight;
+    if ($(window).scrollTop() <= offsetTop) {
+      return;
+    }
+    counterDone = true;
+    $(".counter-value").each(function () {
+      var $this = $(this);
+      var countTo = parseInt($this.attr("data-count"), 10) || 0;
+      var duration = prefersReducedMotion
+        ? 0
+        : parseInt($this.data("duration"), 10) || 800;
+      if (duration === 0) {
+        $this.text(countTo);
+        return;
+      }
+      $({ countNum: 0 }).animate(
+        { countNum: countTo },
         {
-          duration: countDuration,
+          duration: duration,
           easing: "swing",
           step: function () {
             $this.text(Math.floor(this.countNum));
           },
           complete: function () {
-            $this.text(this.countNum);
+            $this.text(countTo);
           },
         }
       );
     });
-    a = 1;
   }
 
-  return a;
-}
+  enableCounterUp();
+  $(window).on("scroll", enableCounterUp);
 
-function isExists(elem) {
-  if ($(elem).length > 0) {
-    return true;
-  }
-  return false;
-}
+  // Contact form UI-only
+  $("#contact-form").on("submit", function (event) {
+    event.preventDefault();
+  });
 
-// filter
-$(function () {
-  $(".portfolioFilter > a").on("click", function (e) {
-    e.preventDefault();
-    $("#portfolio .p-item").hide();
-    $($(this).first().data("filter")).each(function () {
-      $(this).slideDown();
+  // Reveal on scroll (sections + cards) with light stagger
+  var revealEls = document.querySelectorAll(".reveal");
+  if (prefersReducedMotion) {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
     });
-  });
-});
-
-// load more
-$(function () {
-  $("#portfolio .p-item").slice(0, 16).show();
-
-  $("#loadMore").on("click", function (e) {
-    e.preventDefault();
-    $("#portfolio .p-item:hidden").slice(0, 4).slideDown();
-    if ($("#portfolio .p-item:hidden").length == 0) {
-      $("#loadMoreContainer").fadeOut("slow");
-    }
-    $("html,body").animate(
-      {
-        scrollTop: $(this).offset().top - 220,
+  } else if ("IntersectionObserver" in window) {
+    var staggerGroups = new WeakMap();
+    var observer = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) {
+            return;
+          }
+          var el = entry.target;
+          var parent = el.parentElement;
+          var index = staggerGroups.get(parent) || 0;
+          el.style.setProperty("--reveal-delay", Math.min(index, 7) * 70 + "ms");
+          staggerGroups.set(parent, index + 1);
+          el.classList.add("is-visible");
+          obs.unobserve(el);
+        });
       },
-      1500
+      { threshold: 0.12, rootMargin: "0px 0px -48px 0px" }
     );
-  });
-});
+    revealEls.forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
+  // Footer year safety
+  var yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+})(jQuery);
