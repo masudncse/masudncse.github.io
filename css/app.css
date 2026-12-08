@@ -201,19 +201,6 @@ a[aria-label].inline-flex.h-10:hover {
   color: #0f172a;
 }
 
-#intro a[aria-label="Facebook"]:hover,
-#intro a[aria-label="Facebook"]:focus-visible {
-  background-color: #1877f2;
-  border-color: #1877f2;
-  color: #fff;
-  box-shadow: 0 10px 22px -12px rgba(24, 119, 242, 0.7);
-}
-
-#intro a[aria-label="Facebook"]:hover i,
-#intro a[aria-label="Facebook"]:focus-visible i {
-  color: #fff;
-}
-
 #intro a[aria-label="GitHub"]:hover,
 #intro a[aria-label="GitHub"]:focus-visible {
   background-color: #24292f;
@@ -357,7 +344,7 @@ html.dark .p-item:hover {
   animation: itemIn 0.4s ease both;
 }
 
-/* Experience / education cards */
+/* Experience / education / case study cards */
 .section article.reveal {
   transition:
     opacity 0.45s ease,
@@ -370,6 +357,10 @@ html.dark .p-item:hover {
   transform: translateY(-3px);
   border-color: #f5a623;
   box-shadow: 0 16px 32px -22px rgba(15, 23, 42, 0.35);
+}
+
+.case-study dt {
+  letter-spacing: 0.02em;
 }
 
 /* ---------- Drawer ---------- */

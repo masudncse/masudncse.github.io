@@ -4,6 +4,9 @@
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var prefersReducedMotion = motionQuery.matches;
   var scrollDuration = prefersReducedMotion ? 0 : 500;
+  var INITIAL_VISIBLE = 6;
+  var LOAD_MORE_BATCH = 6;
+  var activePortfolioFilter = "*";
 
   if (typeof motionQuery.addEventListener === "function") {
     motionQuery.addEventListener("change", function (event) {
@@ -50,7 +53,7 @@
             return labelledBy.replace(/^Preview\s+/i, "");
           }
           var $img = $link
-            .closest(".p-item")
+            .closest(".p-item, .case-study")
             .find("img")
             .first();
           return $img.attr("alt") || "";
@@ -190,6 +193,32 @@
     });
   }
 
+  function getFilteredItems(filter) {
+    var $items = $("#portfolio .p-item");
+    if (!filter || filter === "*") {
+      return $items;
+    }
+    return $items.filter(filter);
+  }
+
+  function syncLoadMoreVisibility($pool) {
+    if ($pool.filter(":hidden").length > 0) {
+      $("#loadMoreContainer").show();
+    } else {
+      $("#loadMoreContainer").hide();
+    }
+  }
+
+  function applyPortfolioFilter(filter) {
+    activePortfolioFilter = filter || "*";
+    var $all = $("#portfolio .p-item");
+    var $pool = getFilteredItems(activePortfolioFilter);
+    $all.hide();
+    var $initial = $pool.slice(0, INITIAL_VISIBLE).show();
+    animateItems($initial);
+    syncLoadMoreVisibility($pool);
+  }
+
   // Portfolio filter
   var $filterControls = $(".portfolioFilter").find("[data-filter]");
 
@@ -203,84 +232,20 @@
     var $control = $(this);
     var filter = $control.data("filter");
     setFilterActive($control);
-
-    var $items = $("#portfolio .p-item");
-    $items.hide();
-
-    if (filter === "*" || filter === undefined) {
-      var $initial = $items.slice(0, 16).show();
-      animateItems($initial);
-      if ($items.length > 16) {
-        $("#loadMoreContainer").show();
-      } else {
-        $("#loadMoreContainer").hide();
-      }
-    } else {
-      var $matched = $items.filter(filter).show();
-      animateItems($matched);
-      $("#loadMoreContainer").hide();
-    }
+    applyPortfolioFilter(filter);
   });
 
-  // Load more
-  $("#portfolio .p-item").hide();
-  var $firstBatch = $("#portfolio .p-item").slice(0, 16).show();
-  animateItems($firstBatch);
+  // Initial view + Load more (respects active filter)
+  applyPortfolioFilter("*");
 
   $("#loadMore").on("click", function (event) {
     event.preventDefault();
-    var $next = $("#portfolio .p-item:hidden").slice(0, 4);
+    var $pool = getFilteredItems(activePortfolioFilter);
+    var $next = $pool.filter(":hidden").slice(0, LOAD_MORE_BATCH);
     $next.show();
     animateItems($next);
-    if ($("#portfolio .p-item:hidden").length === 0) {
-      if (prefersReducedMotion) {
-        $("#loadMoreContainer").hide();
-      } else {
-        $("#loadMoreContainer").fadeOut("fast");
-      }
-    }
+    syncLoadMoreVisibility($pool);
   });
-
-  // Counters
-  var counterDone = false;
-
-  function enableCounterUp() {
-    if (counterDone || !$("#counter").length) {
-      return;
-    }
-    var offsetTop = $("#counter").offset().top - window.innerHeight;
-    if ($(window).scrollTop() <= offsetTop) {
-      return;
-    }
-    counterDone = true;
-    $(".counter-value").each(function () {
-      var $this = $(this);
-      var countTo = parseInt($this.attr("data-count"), 10) || 0;
-      var duration = prefersReducedMotion
-        ? 0
-        : parseInt($this.data("duration"), 10) || 800;
-      if (duration === 0) {
-        $this.text(countTo);
-        return;
-      }
-      $({ countNum: 0 }).animate(
-        { countNum: countTo },
-        {
-          duration: duration,
-          easing: "swing",
-          step: function () {
-            $this.text(Math.floor(this.countNum));
-          },
-          complete: function () {
-            $this.text(countTo);
-          },
-        }
-      );
-    });
-  }
-
-  enableCounterUp();
-  $(window).on("scroll", enableCounterUp);
 
   // Contact form: validate + open mailto (static-site friendly)
   var $contactForm = $("#contact-form");
@@ -354,11 +319,6 @@
       valid = false;
       firstInvalid = firstInvalid || $email[0];
     }
-    if (!phone) {
-      showFieldError($phone, "Please enter your phone number.");
-      valid = false;
-      firstInvalid = firstInvalid || $phone[0];
-    }
     if (!comment) {
       showFieldError($comment, "Please enter a short message.");
       valid = false;
@@ -382,8 +342,7 @@
         name +
         "\nEmail: " +
         email +
-        "\nPhone: " +
-        phone +
+        (phone ? "\nPhone: " + phone : "") +
         "\n\n" +
         comment
     );
@@ -406,7 +365,6 @@
     "skill",
     "experience",
     "education",
-    "training",
     "contact",
   ];
 
