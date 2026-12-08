@@ -2,6 +2,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   color-scheme: light;
 }
 
@@ -14,10 +15,30 @@ html.dark {
   outline-offset: 2px;
 }
 
+/* Progressive enhancement: keep content visible without JS */
+html:not(.js) .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+html:not(.js) .p-item.hidden {
+  display: block !important;
+}
+
+html:not(.js) #loadMoreContainer {
+  display: none !important;
+}
+
+section[id],
+#main {
+  scroll-margin-top: 5.5rem;
+}
+
 /* ---------- Interactive defaults ---------- */
 a[href],
 button,
 .portfolioFilter a,
+.portfolioFilter button,
 [role="button"],
 summary {
   cursor: pointer;
@@ -31,6 +52,7 @@ a[aria-disabled="true"] {
 a,
 button,
 .portfolioFilter a,
+.portfolioFilter button,
 .nav-link,
 .p-item,
 .theme-toggle {
@@ -55,6 +77,16 @@ html.dark header a[href="#intro"]:hover {
 /* Nav links */
 .nav-link:hover {
   transform: translateY(-1px);
+}
+
+.nav-link.is-active {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+html.dark .nav-link.is-active {
+  background-color: #1e293b;
+  color: #fff;
 }
 
 /* Standard button sizing */
@@ -145,6 +177,108 @@ a[aria-label].inline-flex.h-10:hover {
   box-shadow: 0 8px 18px -12px rgba(245, 166, 35, 0.65);
 }
 
+/* Intro social icons — clear hover color change */
+#intro a[aria-label].rounded-full {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+#intro a[aria-label].rounded-full:hover,
+#intro a[aria-label].rounded-full:focus-visible {
+  background-color: #f5a623;
+  border-color: #f5a623;
+  color: #0f172a;
+  box-shadow: 0 10px 22px -12px rgba(245, 166, 35, 0.75);
+  transform: translateY(-2px) scale(1.06);
+}
+
+#intro a[aria-label].rounded-full:hover i,
+#intro a[aria-label].rounded-full:focus-visible i {
+  color: #0f172a;
+}
+
+#intro a[aria-label="Facebook"]:hover,
+#intro a[aria-label="Facebook"]:focus-visible {
+  background-color: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(24, 119, 242, 0.7);
+}
+
+#intro a[aria-label="Facebook"]:hover i,
+#intro a[aria-label="Facebook"]:focus-visible i {
+  color: #fff;
+}
+
+#intro a[aria-label="GitHub"]:hover,
+#intro a[aria-label="GitHub"]:focus-visible {
+  background-color: #24292f;
+  border-color: #24292f;
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(36, 41, 47, 0.7);
+}
+
+#intro a[aria-label="GitHub"]:hover i,
+#intro a[aria-label="GitHub"]:focus-visible i {
+  color: #fff;
+}
+
+#intro a[aria-label="HackerRank"]:hover,
+#intro a[aria-label="HackerRank"]:focus-visible {
+  background-color: #00ea64;
+  border-color: #00ea64;
+  color: #0f172a;
+  box-shadow: 0 10px 22px -12px rgba(0, 234, 100, 0.65);
+}
+
+#intro a[aria-label="HackerRank"]:hover i,
+#intro a[aria-label="HackerRank"]:focus-visible i {
+  color: #0f172a;
+}
+
+#intro a[aria-label="Stack Overflow"]:hover,
+#intro a[aria-label="Stack Overflow"]:focus-visible {
+  background-color: #f48024;
+  border-color: #f48024;
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(244, 128, 36, 0.7);
+}
+
+#intro a[aria-label="Stack Overflow"]:hover i,
+#intro a[aria-label="Stack Overflow"]:focus-visible i {
+  color: #fff;
+}
+
+#intro a[aria-label="CodePen"]:hover,
+#intro a[aria-label="CodePen"]:focus-visible {
+  background-color: #000;
+  border-color: #000;
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.55);
+}
+
+#intro a[aria-label="CodePen"]:hover i,
+#intro a[aria-label="CodePen"]:focus-visible i {
+  color: #fff;
+}
+
+#intro a[aria-label="LinkedIn"]:hover,
+#intro a[aria-label="LinkedIn"]:focus-visible {
+  background-color: #0a66c2;
+  border-color: #0a66c2;
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(10, 102, 194, 0.7);
+}
+
+#intro a[aria-label="LinkedIn"]:hover i,
+#intro a[aria-label="LinkedIn"]:focus-visible i {
+  color: #fff;
+}
+
 /* Text / content links in body */
 main a[href^="mailto"]:hover,
 main a[href^="tel"]:hover,
@@ -167,29 +301,34 @@ html.dark main a.underline-offset-2:hover {
 }
 
 /* Portfolio filter chips */
-.portfolioFilter a {
+.portfolioFilter a,
+.portfolioFilter button {
   cursor: pointer;
 }
 
-.portfolioFilter a:hover {
+.portfolioFilter a:hover,
+.portfolioFilter button:hover {
   transform: translateY(-1px);
   border-color: #f5a623 !important;
   box-shadow: 0 8px 16px -12px rgba(245, 166, 35, 0.55);
 }
 
-.portfolioFilter a.current {
+.portfolioFilter a.current,
+.portfolioFilter button.current {
   background-color: #0f172a !important;
   color: #fff !important;
   border-color: #0f172a !important;
 }
 
-html.dark .portfolioFilter a.current {
+html.dark .portfolioFilter a.current,
+html.dark .portfolioFilter button.current {
   background-color: #fff !important;
   color: #0f172a !important;
   border-color: #fff !important;
 }
 
-html.dark .portfolioFilter a:not(.current) {
+html.dark .portfolioFilter a:not(.current),
+html.dark .portfolioFilter button:not(.current) {
   background-color: #0f172a;
   color: #cbd5e1;
   border-color: #334155;
@@ -249,6 +388,51 @@ body.drawer-open {
 
 .navigation-section.is-open .drawer-panel {
   transform: translateX(0);
+}
+
+/* ---------- Form feedback ---------- */
+.field-error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+.form-status[hidden] {
+  display: none !important;
+}
+
+.form-status.is-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.form-status.is-success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+html.dark .form-status.is-error {
+  border-color: #7f1d1d;
+  background: #450a0a;
+  color: #fecaca;
+}
+
+html.dark .form-status.is-success {
+  border-color: #14532d;
+  background: #052e16;
+  color: #bbf7d0;
+}
+
+.field-hint {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #b91c1c;
+}
+
+html.dark .field-hint {
+  color: #fecaca;
 }
 
 /* ---------- Scroll reveal ---------- */
