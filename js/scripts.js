@@ -5,6 +5,7 @@
   var prefersReducedMotion = motionQuery.matches;
   var scrollDuration = prefersReducedMotion ? 0 : 500;
   var INITIAL_CASE_STUDIES = 2;
+  var CASE_STUDY_BATCH = 2;
   var INITIAL_VISIBLE = 6;
   var LOAD_MORE_BATCH = 6;
   var activePortfolioFilter = "*";
@@ -256,9 +257,9 @@
 
   $("#loadMoreCaseStudies").on("click", function (event) {
     event.preventDefault();
-    var $remaining = $caseStudies.filter(":hidden");
-    $remaining.show().addClass("is-visible");
-    animateItems($remaining);
+    var $next = $caseStudies.filter(":hidden").slice(0, CASE_STUDY_BATCH);
+    $next.show().addClass("is-visible");
+    animateItems($next);
     syncCaseStudiesLoadMore();
   });
 
