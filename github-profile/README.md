@@ -173,7 +173,7 @@ Earlier roles (2011–2020): Getweb Inc., A2Z Machinery Supply, Evergreen Impo E
 | **Masters in Accounting** | Habibullah Bahar University College | 2016 |
 | **Honors in Accounting** | Habibullah Bahar University College | 2014 |
 
-**Certifications:** BASIS — OOP with C#.NET & ASP.NET (2012) · I-Mesh — Web Design & Development (2010)
+**Certifications:** BASIS — OOP with C#.NET & ASP.NET (2012) · e-CAB — Online Digital Marketing (May 2017) · I-Mesh — Web Design & Development (2010)
 
 ---
 
