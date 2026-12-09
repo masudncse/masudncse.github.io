@@ -23,7 +23,7 @@ I'm a **Lead Software Engineer** with **12+ years** shipping production systems 
 
 I lead delivery from requirements through architecture, implementation, review, and production hardening—balancing trade-offs across **latency, reliability, maintainability, and delivery speed**. Domains I've shipped in include **cross-border remittance / fintech**, **inventory & ops**, **HR / recruitment**, **EdTech**, **e-commerce**, and **AI-assisted products**.
 
-Currently leading engineering at **Glossy IT**, while advising on architecture and delivery as a software consultant.
+Currently leading engineering at **[Glossy IT](https://glossyit.com/)**, while advising on architecture and delivery as a software consultant.
 
 ---
 
@@ -40,7 +40,7 @@ Currently leading engineering at **Glossy IT**, while advising on architecture a
 
 | | |
 |:---|:---|
-| **Current Role** | Lead Software Engineer @ Glossy IT *(Jan 2023 – Present)* |
+| **Current Role** | Lead Software Engineer @ [Glossy IT](https://glossyit.com/) *(Jan 2023 – Present)* |
 | **Also** | Software Consultant @ Advanced Project Integration Ltd. *(Nov 2021 – Present)* |
 | **Expertise** | Architecture · System Design · Full-Stack Delivery · Mentorship |
 | **Focus** | Scalable products, remittance/fintech, inventory & ops, API platforms, AI workflows |
@@ -152,7 +152,7 @@ Case studies & previews: **[masudncse.github.io](https://masudncse.github.io/#po
 
 | Role | Company | Period |
 |:---|:---|:---|
-| **Lead Software Engineer** | Glossy IT | Jan 2023 – Present |
+| **Lead Software Engineer** | [Glossy IT](https://glossyit.com/) | Jan 2023 – Present |
 | **Software Consultant** | Advanced Project Integration Ltd. | Nov 2021 – Present |
 | **Sr. Software Engineer / Full-Stack** | JRF Intelligence Co., Ltd. | Jan 2021 – Dec 2022 |
 | **Sr. Software Engineer** | Unitor Tech Limited | Jul 2017 – Aug 2020 |
