@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Md. Masudul Kabir — Short CV | Lead Software Engineer</title>
+    <link rel="icon" type="image/jpeg" href="images/masud.jpg" />
+    <meta
+      name="description"
+      content="One-page CV for Md. Masudul Kabir, Lead Software Engineer — architecture, reliability, AI workflows, and full-stack delivery."
+    />
+    <link rel="canonical" href="https://masudncse.github.io/resume-short.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #cbd5e1;
+        --accent: #b45309;
+        --bg: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #e2e8f0;
+        font-family: "Source Sans 3", "Segoe UI", sans-serif;
+        line-height: 1.4;
+      }
+
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 1.25rem;
+        background: rgba(15, 23, 42, 0.95);
+        color: #e2e8f0;
+      }
+
+      .toolbar a,
+      .toolbar button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.4rem;
+        padding: 0.45rem 0.95rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: #f5a623;
+        color: #0f172a;
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .toolbar a.ghost {
+        background: transparent;
+        border-color: #64748b;
+        color: #e2e8f0;
+      }
+
+      .toolbar a.active {
+        background: #fff;
+        color: #0f172a;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .page {
+        width: min(860px, calc(100% - 2rem));
+        margin: 1.5rem auto 2.5rem;
+        padding: 1.75rem 2rem;
+        background: var(--bg);
+        box-shadow: 0 18px 40px -28px rgba(15, 23, 42, 0.45);
+      }
+
+      .identity {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.25rem;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 1.5px solid var(--line);
+      }
+
+      .photo {
+        width: 108px;
+        height: 108px;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #f8fafc;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 1.75rem;
+        letter-spacing: -0.02em;
+      }
+
+      .role {
+        margin: 0.25rem 0 0;
+        color: var(--accent);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.85rem;
+        margin: 0.55rem 0 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .meta a {
+        color: inherit;
+      }
+
+      h2 {
+        margin: 0.95rem 0 0.4rem;
+        padding-bottom: 0.2rem;
+        border-bottom: 1.5px solid var(--line);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      p,
+      li {
+        font-size: 0.9rem;
+        color: var(--ink);
+      }
+
+      .summary {
+        margin: 0.45rem 0 0;
+        color: var(--muted);
+      }
+
+      .job {
+        margin-top: 0.55rem;
+      }
+
+      .job-head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.85rem;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .job-head h3 {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      .job-head .company {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .job-head .dates {
+        color: var(--muted);
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+
+      ul {
+        margin: 0.25rem 0 0;
+        padding-left: 1.1rem;
+      }
+
+      li + li {
+        margin-top: 0.15rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        gap: 0.35rem 1.25rem;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-top: 0.45rem;
+      }
+
+      .chips span {
+        display: inline-block;
+        padding: 0.2rem 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          width: calc(100% - 1rem);
+          margin: 0.75rem auto 1.5rem;
+          padding: 1.25rem 1rem;
+        }
+
+        .identity {
+          grid-template-columns: 1fr;
+          justify-items: start;
+        }
+
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .toolbar {
+          display: none !important;
+        }
+
+        .page {
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        .photo {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span>Short CV · Print → Save as PDF</span>
+      <div class="toolbar-actions">
+        <a class="ghost" href="index.html">Portfolio</a>
+        <a class="active" href="resume-short.html" aria-current="page">Short CV</a>
+        <a class="ghost" href="resume.html">Full CV</a>
+        <button type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <main class="page">
+      <header class="identity">
+        <img
+          class="photo"
+          src="images/masud.jpg"
+          width="108"
+          height="108"
+          alt="Photograph of Md. Masudul Kabir"
+        />
+        <div>
+          <h1>Md. Masudul Kabir</h1>
+          <p class="role">Lead Software Engineer</p>
+          <p class="meta">
+            <span>Dhaka, Bangladesh · GMT+6</span>
+            <a href="mailto:masud.ncse@gmail.com">masud.ncse@gmail.com</a>
+            <a href="https://masudncse.github.io/">masudncse.github.io</a>
+            <a href="https://github.com/masudncse">github.com/masudncse</a>
+            <a href="https://www.linkedin.com/in/md-masudul-kabir-38305815b/">LinkedIn</a>
+          </p>
+        </div>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p class="summary">
+          Lead Software Engineer with 12+ years owning architecture, reliability, and full-stack delivery.
+          Strong backend fundamentals with hands-on LLM/RAG workflows, automation, and production systems across remittance, ops, HR, and e-commerce.
+        </p>
+      </section>
+
+      <section>
+        <h2>Core Strengths</h2>
+        <ul>
+          <li>System design, API architecture, workflow automation, and production hardening</li>
+          <li>AI/LLM integrations: prompt design, RAG/LangChain, tool calling, and cost-aware model usage</li>
+          <li>Engineering leadership: mentoring, design reviews, delivery planning, and code quality</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Lead Software Engineer · <span class="company">Glossy IT</span></h3>
+            <span class="dates">Jan 2023 – Present</span>
+          </div>
+          <ul>
+            <li>Own end-to-end architecture, delivery planning, and engineering standards across product workstreams.</li>
+            <li>Mentor engineers through design reviews and production hardening for client-facing systems.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Software Consultant · <span class="company">Advanced Project Integration Ltd.</span></h3>
+            <span class="dates">Nov 2021 – Present</span>
+          </div>
+          <ul>
+            <li>Lead requirement analysis, architecture, testing, and deployment for multi-stack client systems.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Sr. Software Engineer / Full-Stack · <span class="company">JRF Intelligence Co., Ltd.</span></h3>
+            <span class="dates">Jan 2021 – Dec 2022</span>
+          </div>
+          <ul>
+            <li>Shipped remittance, compliance, e-commerce, and recruitment platforms (JPRemit suite, JRFUmart, Smart Job).</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Earlier leadership &amp; engineering roles</h3>
+            <span class="dates">2011 – 2020</span>
+          </div>
+          <p class="summary">
+            Unitor Tech (Sr. SE), I-Mesh (Team Leader), plus earlier delivery roles across PHP/Node/React stacks.
+          </p>
+        </article>
+      </section>
+
+      <section>
+        <h2>Selected Systems</h2>
+        <ul>
+          <li><strong>JPRemit</strong> — Japan remittance &amp; compliance suite (Laravel/Vue).</li>
+          <li><strong>Attendance Management (JU)</strong> — Laravel + face-api.js multi-role attendance.</li>
+          <li><strong>Stock Management / Mail Merge</strong> — ops workflows and Node.js + React automation.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Tech Snapshot</h2>
+        <div class="chips">
+          <span>Laravel / PHP</span>
+          <span>Node.js / NestJS</span>
+          <span>Python / FastAPI</span>
+          <span>React / Vue</span>
+          <span>MySQL / PostgreSQL</span>
+          <span>Redis / Queues</span>
+          <span>Docker / CI/CD</span>
+          <span>OpenAI / Claude / Gemini</span>
+          <span>RAG / LangChain</span>
+          <span>Tool Calling</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="grid-2">
+          <p><strong>PGDIT</strong> — Jahangirnagar University (2023–2024)</p>
+          <p><strong>Masters &amp; Honors in Accounting</strong> — Habibullah Bahar University College</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

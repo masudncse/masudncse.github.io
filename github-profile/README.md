@@ -7,7 +7,8 @@
 I own end-to-end architecture, system reliability, and technical execution for scalable full-stack products—while mentoring teams to ship maintainable software faster.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-masudncse.github.io-0D1117?style=for-the-badge&logo=github&logoColor=white)](https://masudncse.github.io/)
-[![CV](https://img.shields.io/badge/CV-Resume-F5A623?style=for-the-badge&logo=readthedocs&logoColor=white)](https://masudncse.github.io/resume.html)
+[![Short CV](https://img.shields.io/badge/CV-Short-F5A623?style=for-the-badge&logo=readthedocs&logoColor=white)](https://masudncse.github.io/resume-short.html)
+[![Full CV](https://img.shields.io/badge/CV-Full-F5A623?style=for-the-badge&logo=readthedocs&logoColor=white)](https://masudncse.github.io/resume.html)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/md-masudul-kabir-38305815b/)
 [![Email](https://img.shields.io/badge/Email-masud.ncse%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:masud.ncse@gmail.com)
 
