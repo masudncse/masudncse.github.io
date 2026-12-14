@@ -98,8 +98,10 @@
       }
 
       .photo {
-        width: 108px;
-        height: 108px;
+        display: block;
+        flex-shrink: 0;
+        width: 120px;
+        height: 120px;
         object-fit: cover;
         object-position: center top;
         border-radius: 12px;
@@ -254,8 +256,11 @@
         }
 
         .photo {
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
+          display: block !important;
+          width: 120px !important;
+          height: 120px !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
         }
       }
     </style>
@@ -274,9 +279,11 @@
         <img
           class="photo"
           src="images/masud.jpg"
-          width="108"
-          height="108"
+          width="120"
+          height="120"
           alt="Photograph of Md. Masudul Kabir"
+          loading="eager"
+          decoding="sync"
         />
         <div>
           <h1>Md. Masudul Kabir</h1>
