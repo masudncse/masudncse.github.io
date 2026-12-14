@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Md. Masudul Kabir — Full CV | Lead Software Engineer</title>
+    <title>Md. Masudul Kabir — Resume | Lead Software Engineer</title>
     <link rel="icon" type="image/jpeg" href="images/masud.jpg" />
     <meta
       name="description"
-      content="Full print-ready CV for Md. Masudul Kabir, Lead Software Engineer — architecture, reliability, AI workflows, and full-stack delivery."
+      content="One-page CV for Md. Masudul Kabir, Lead Software Engineer — architecture, reliability, AI workflows, and full-stack delivery."
     />
     <link rel="canonical" href="https://masudncse.github.io/resume.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +34,7 @@
         color: var(--ink);
         background: #e2e8f0;
         font-family: "Source Sans 3", "Segoe UI", sans-serif;
-        line-height: 1.45;
+        line-height: 1.4;
       }
 
       .toolbar {
@@ -74,11 +74,6 @@
         color: #e2e8f0;
       }
 
-      .toolbar a.active {
-        background: #fff;
-        color: #0f172a;
-      }
-
       .toolbar-actions {
         display: flex;
         gap: 0.5rem;
@@ -88,7 +83,7 @@
       .page {
         width: min(860px, calc(100% - 2rem));
         margin: 1.5rem auto 2.5rem;
-        padding: 2.25rem 2.5rem;
+        padding: 1.75rem 2rem;
         background: var(--bg);
         box-shadow: 0 18px 40px -28px rgba(15, 23, 42, 0.45);
       }
@@ -96,18 +91,18 @@
       .identity {
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: 1.35rem;
+        gap: 1.25rem;
         align-items: center;
-        padding-bottom: 1.1rem;
+        padding-bottom: 1rem;
         border-bottom: 1.5px solid var(--line);
       }
 
       .photo {
-        width: 120px;
-        height: 120px;
+        width: 108px;
+        height: 108px;
         object-fit: cover;
         object-position: center top;
-        border-radius: 14px;
+        border-radius: 12px;
         border: 1px solid var(--line);
         background: #f8fafc;
       }
@@ -115,24 +110,24 @@
       h1 {
         margin: 0;
         font-family: "Source Serif 4", Georgia, serif;
-        font-size: 2rem;
+        font-size: 1.75rem;
         letter-spacing: -0.02em;
       }
 
       .role {
-        margin: 0.35rem 0 0;
+        margin: 0.25rem 0 0;
         color: var(--accent);
-        font-size: 1.05rem;
+        font-size: 1rem;
         font-weight: 700;
       }
 
       .meta {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.35rem 1rem;
-        margin: 0.85rem 0 0;
+        gap: 0.25rem 0.85rem;
+        margin: 0.55rem 0 0;
         color: var(--muted);
-        font-size: 0.92rem;
+        font-size: 0.86rem;
       }
 
       .meta a {
@@ -140,10 +135,10 @@
       }
 
       h2 {
-        margin: 1.4rem 0 0.55rem;
-        padding-bottom: 0.3rem;
+        margin: 0.95rem 0 0.4rem;
+        padding-bottom: 0.2rem;
         border-bottom: 1.5px solid var(--line);
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -151,30 +146,30 @@
 
       p,
       li {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         color: var(--ink);
       }
 
       .summary {
-        margin: 0.65rem 0 0;
+        margin: 0.45rem 0 0;
         color: var(--muted);
       }
 
       .job {
-        margin-top: 0.85rem;
+        margin-top: 0.55rem;
       }
 
       .job-head {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.35rem 1rem;
+        gap: 0.25rem 0.85rem;
         justify-content: space-between;
         align-items: baseline;
       }
 
       .job-head h3 {
         margin: 0;
-        font-size: 1rem;
+        font-size: 0.95rem;
       }
 
       .job-head .company {
@@ -184,42 +179,47 @@
 
       .job-head .dates {
         color: var(--muted);
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         white-space: nowrap;
       }
 
       ul {
-        margin: 0.4rem 0 0;
-        padding-left: 1.15rem;
+        margin: 0.25rem 0 0;
+        padding-left: 1.1rem;
       }
 
       li + li {
-        margin-top: 0.25rem;
+        margin-top: 0.15rem;
       }
 
       .grid-2 {
         display: grid;
-        gap: 0.35rem 1.5rem;
+        gap: 0.35rem 1.25rem;
         grid-template-columns: 1fr 1fr;
       }
 
-      .stack dt {
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
         margin-top: 0.45rem;
-        font-weight: 700;
-        font-size: 0.9rem;
       }
 
-      .stack dd {
-        margin: 0.15rem 0 0;
+      .chips span {
+        display: inline-block;
+        padding: 0.2rem 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
         color: var(--muted);
-        font-size: 0.92rem;
+        font-size: 0.78rem;
+        font-weight: 600;
       }
 
       @media (max-width: 720px) {
         .page {
           width: calc(100% - 1rem);
           margin: 0.75rem auto 1.5rem;
-          padding: 1.35rem 1.15rem;
+          padding: 1.25rem 1rem;
         }
 
         .identity {
@@ -262,11 +262,9 @@
   </head>
   <body>
     <div class="toolbar">
-      <span>Full CV · Print → Save as PDF</span>
+      <span>Print-ready resume · use browser Print → Save as PDF</span>
       <div class="toolbar-actions">
-        <a class="ghost" href="index.html">Portfolio</a>
-        <a class="ghost" href="resume-short.html">Short CV</a>
-        <a class="active" href="resume.html" aria-current="page">Full CV</a>
+        <a class="ghost" href="index.html">Back to portfolio</a>
         <button type="button" onclick="window.print()">Print / Save PDF</button>
       </div>
     </div>
@@ -276,22 +274,19 @@
         <img
           class="photo"
           src="images/masud.jpg"
-          width="120"
-          height="120"
+          width="108"
+          height="108"
           alt="Photograph of Md. Masudul Kabir"
         />
         <div>
           <h1>Md. Masudul Kabir</h1>
           <p class="role">Lead Software Engineer</p>
           <p class="meta">
-            <span>Dhaka, Bangladesh · GMT+6 · Remote-Ready</span>
+            <span>Dhaka, Bangladesh · GMT+6</span>
             <a href="mailto:masud.ncse@gmail.com">masud.ncse@gmail.com</a>
             <a href="https://masudncse.github.io/">masudncse.github.io</a>
             <a href="https://github.com/masudncse">github.com/masudncse</a>
             <a href="https://www.linkedin.com/in/md-masudul-kabir-38305815b/">LinkedIn</a>
-            <a href="https://leetcode.com/u/user6666rh/">LeetCode</a>
-            <a href="https://www.hackerrank.com/profile/masud_ncse">HackerRank</a>
-            <a href="https://www.npmjs.com/~masudncse">npm</a>
           </p>
         </div>
       </header>
@@ -299,17 +294,17 @@
       <section>
         <h2>Summary</h2>
         <p class="summary">
-          Lead Software Engineer with 12+ years owning end-to-end architecture, system reliability, code quality, and technical execution across Laravel, Node.js, and modern JavaScript stacks. Experienced mentoring engineers and shipping high-impact remittance, e-commerce, HR, and automation platforms—plus practical LLM/RAG integrations where AI clearly improves delivery.
+          Lead Software Engineer with 12+ years owning architecture, reliability, and full-stack delivery.
+          Strong backend fundamentals with hands-on LLM/RAG workflows, automation, and production systems across remittance, ops, HR, and e-commerce.
         </p>
       </section>
 
       <section>
-        <h2>Core Focus</h2>
+        <h2>Core Strengths</h2>
         <ul>
-          <li>System design, modular architecture, API contracts, and database modeling</li>
-          <li>Production reliability, performance tuning, security hardening, and CI/CD</li>
-          <li>AI workflows: LLM APIs, RAG/LangChain, tool calling, and automation with human oversight</li>
-          <li>Engineering mentorship, code review standards, and delivery planning</li>
+          <li>System design, API architecture, workflow automation, and production hardening</li>
+          <li>AI/LLM integrations: prompt design, RAG/LangChain, tool calling, and cost-aware model usage</li>
+          <li>Engineering leadership: mentoring, design reviews, delivery planning, and code quality</li>
         </ul>
       </section>
 
@@ -318,13 +313,12 @@
 
         <article class="job">
           <div class="job-head">
-            <h3>Lead Software Engineer · <span class="company"><a href="https://glossyit.com/" target="_blank" rel="noopener noreferrer">Glossy IT</a></span></h3>
+            <h3>Lead Software Engineer · <span class="company">Glossy IT</span></h3>
             <span class="dates">Jan 2023 – Present</span>
           </div>
           <ul>
-            <li>Own end-to-end architecture, delivery planning, and engineering standards across full-stack product workstreams.</li>
-            <li>Lead technical execution and mentor engineers through design reviews, task planning, and production hardening.</li>
-            <li>Drive reliability, code quality, and predictable release cadence for client-facing systems.</li>
+            <li>Own end-to-end architecture, delivery planning, and engineering standards across product workstreams.</li>
+            <li>Mentor engineers through design reviews and production hardening for client-facing systems.</li>
           </ul>
         </article>
 
@@ -334,52 +328,27 @@
             <span class="dates">Nov 2021 – Present</span>
           </div>
           <ul>
-            <li>Lead requirement analysis, system architecture, task planning, testing, and deployment for client systems.</li>
-            <li>Guide full-stack delivery and production troubleshooting across multi-stack applications.</li>
-            <li>Advise stakeholders on technical trade-offs to keep delivery timelines and maintainability aligned.</li>
+            <li>Lead requirement analysis, architecture, testing, and deployment for multi-stack client systems.</li>
           </ul>
         </article>
 
         <article class="job">
           <div class="job-head">
-            <h3>Sr. Software Engineer / Full-Stack Developer · <span class="company">JRF Intelligence Co., Ltd.</span></h3>
+            <h3>Sr. Software Engineer / Full-Stack · <span class="company">JRF Intelligence Co., Ltd.</span></h3>
             <span class="dates">Jan 2021 – Dec 2022</span>
           </div>
           <ul>
-            <li>Designed and shipped remittance, compliance, e-commerce, and job-portal systems (JPRemit suite, JRFUmart, Smart Job).</li>
-            <li>Owned database design, security controls, maintenance, and production deployment across Laravel/Vue/WordPress workstreams.</li>
+            <li>Shipped remittance, compliance, e-commerce, and recruitment platforms (JPRemit suite, JRFUmart, Smart Job).</li>
           </ul>
         </article>
 
         <article class="job">
           <div class="job-head">
-            <h3>Sr. Software Engineer · <span class="company">Unitor Tech Limited</span></h3>
-            <span class="dates">Jul 2017 – Aug 2020</span>
-          </div>
-          <ul>
-            <li>Built and maintained full-stack PHP and React/Node applications from requirements through deployment.</li>
-            <li>Owned application design, database modeling, testing, and client delivery.</li>
-            <li>Improved delivery consistency by standardizing design, testing, and release practices across projects.</li>
-          </ul>
-        </article>
-
-        <article class="job">
-          <div class="job-head">
-            <h3>Team Leader · <span class="company">I-Mesh Limited</span></h3>
-            <span class="dates">Jan 2017 – Oct 2018</span>
-          </div>
-          <ul>
-            <li>Led PHP full-stack architecture, database design, development, testing, and team mentoring.</li>
-          </ul>
-        </article>
-
-        <article class="job">
-          <div class="job-head">
-            <h3>Earlier Engineering &amp; Delivery Roles</h3>
+            <h3>Earlier leadership &amp; engineering roles</h3>
             <span class="dates">2011 – 2020</span>
           </div>
           <p class="summary">
-            Getweb Inc. (2020); A2Z Machinery Supply (2016); Evergreen Impo Expo (2015); Web Developer + Trainer at I-Mesh Limited (2011–2014).
+            Unitor Tech (Sr. SE), I-Mesh (Team Leader), plus earlier delivery roles across PHP/Node/React stacks.
           </p>
         </article>
       </section>
@@ -387,51 +356,33 @@
       <section>
         <h2>Selected Systems</h2>
         <ul>
-          <li><strong>Attendance Management System (Jahangirnagar University)</strong> — Laravel, MySQL, face-api.js; IIT/PGDIT sessions, multi-role panels, and camera-assisted attendance.</li>
-          <li><strong>Stock Management System</strong> — Laravel, MySQL; stock, sales/POS, purchase, quotation, cash, and bank workflows with operational dashboard.</li>
-          <li><strong>JPRemit Remittance Platform</strong> — Laravel, Vue.js, CodeIgniter, MySQL/PostgreSQL; Japan remittance &amp; exchange web, admin, registration, wallet/card, and compliance suite (jpremit.com).</li>
-          <li><strong>JRF Smart Job</strong> — Laravel recruitment portal and operations dashboard (jrfsmartjob.com).</li>
-          <li><strong>eVoting System</strong> — Secure ballot workflows with role-based access and audit-oriented design.</li>
-          <li><strong>JRFUmart</strong> — Japan-facing Laravel e-commerce catalog and order pipeline.</li>
-          <li><strong>Mail Merge Automation</strong> — Node.js + React template-driven bulk email dispatch.</li>
+          <li><strong>JPRemit</strong> — Japan remittance &amp; compliance suite (Laravel/Vue).</li>
+          <li><strong>Attendance Management (JU)</strong> — Laravel + face-api.js multi-role attendance.</li>
+          <li><strong>Stock Management / Mail Merge</strong> — ops workflows and Node.js + React automation.</li>
         </ul>
       </section>
 
       <section>
-        <h2>Tech Stack</h2>
-        <dl class="stack">
-          <dt>Backend &amp; APIs</dt>
-          <dd>PHP, Laravel, Node.js, NestJS, Express.js, FastAPI, CodeIgniter, REST APIs, Microservices &amp; SOA, Laravel Sanctum, Webhooks, Queue Workers, WordPress, OAuth2, JWT, Social Login, Two-Factor Auth (2FA)</dd>
-          <dt>Frontend &amp; UI</dt>
-          <dd>JavaScript (ES6+), TypeScript, React.js, Next.js, Vue.js, Nuxt, Tailwind CSS, HTML5, CSS3, Bootstrap, Vite, Blade, jQuery</dd>
-          <dt>Mobile &amp; Desktop Apps</dt>
-          <dd>React Native, Flutter, Electron, C# Desktop Apps, Java Desktop Apps</dd>
-          <dt>Databases &amp; Search</dt>
-          <dd>MySQL, PostgreSQL, MariaDB, MongoDB, MSSQL, SQLite, Elasticsearch, Supabase, Prisma, TypeORM, Eloquent</dd>
-          <dt>Infrastructure &amp; Security</dt>
-          <dd>Docker, GitHub Actions CI/CD, Amazon EC2, DigitalOcean, Linux VPS Management, Web &amp; Server Security, Nginx, Apache, AWS S3, Cloudflare, Supervisor, Let's Encrypt, HashiCorp Vault, CloudPanel, cPanel</dd>
-          <dt>Caching, Messaging &amp; Realtime</dt>
-          <dd>Redis, Memcached, Socket.io, RabbitMQ, Kafka</dd>
-          <dt>Observability &amp; Monitoring</dt>
-          <dd>Grafana, Prometheus, Loki, Bull Dashboard, Laravel Telescope, Laravel Pulse, Laravel Horizon, Laravel Debugbar, Sentry, PHPUnit, Pest, Jest, Postman, Cypress</dd>
-          <dt>Payments &amp; Billing</dt>
-          <dd>Stripe, PayPal, SSLCOMMERZ, bKash</dd>
-          <dt>AI &amp; LLM Engineering</dt>
-          <dd>OpenAI / Claude / Gemini APIs, Prompt Engineering, RAG, LangChain, Vector Search (pgvector), AI Chatbots &amp; Assistants, Tool Calling, FastAPI AI Services, Streaming Responses, AI Workflow Automation, face-api.js</dd>
-        </dl>
+        <h2>Tech Snapshot</h2>
+        <div class="chips">
+          <span>Laravel / PHP</span>
+          <span>Node.js / NestJS</span>
+          <span>Python / FastAPI</span>
+          <span>React / Vue</span>
+          <span>MySQL / PostgreSQL</span>
+          <span>Redis / Queues</span>
+          <span>Docker / CI/CD</span>
+          <span>OpenAI / Claude / Gemini</span>
+          <span>RAG / LangChain</span>
+          <span>Tool Calling</span>
+        </div>
       </section>
 
       <section>
-        <h2>Education &amp; Credentials</h2>
+        <h2>Education</h2>
         <div class="grid-2">
-          <div>
-            <p><strong>Post Graduate Diploma in IT (PGDIT)</strong><br />Jahangirnagar University<br />Dec 2023 – Dec 2024</p>
-            <p><strong>Masters in Accounting</strong><br />Habibullah Bahar University College<br />2016</p>
-          </div>
-          <div>
-            <p><strong>Honors in Accounting</strong><br />Habibullah Bahar University College<br />2014</p>
-            <p><strong>Technical certifications</strong><br />BASIS — OOP with C#.NET &amp; ASP.NET (2012)<br />e-CAB — Online Digital Marketing (May 2017)<br />I-Mesh — Web Design &amp; Development (2010)</p>
-          </div>
+          <p><strong>PGDIT</strong> — Jahangirnagar University (2023–2024)</p>
+          <p><strong>Masters &amp; Honors in Accounting</strong> — Habibullah Bahar University College</p>
         </div>
       </section>
     </main>
