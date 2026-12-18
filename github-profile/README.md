@@ -67,6 +67,10 @@ Currently leading engineering at **[Glossy IT](https://glossyit.com/)**, while a
 ![REST API](https://img.shields.io/badge/REST_API-02569B?style=for-the-badge&logo=api&logoColor=white)
 ![Sanctum](https://img.shields.io/badge/Laravel_Sanctum-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 
+#### Exploring
+![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+![Axum](https://img.shields.io/badge/Axum-DEA584?style=for-the-badge&logo=rust&logoColor=black)
+
 #### Frontend & UI
 ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
@@ -214,7 +218,7 @@ Earlier roles (2011–2020): Getweb Inc., A2Z Machinery Supply, Evergreen Impo E
 | | |
 |:---|:---|
 | **Passion** | Owning architecture & shipping reliable systems teams can maintain |
-| **Currently** | Leading full-stack delivery, mentoring engineers, hardening production systems |
+| **Currently** | Leading full-stack delivery, mentoring engineers, hardening production systems · exploring Rust / Axum |
 | **Open to** | Lead / Staff Software Engineering roles · selective architecture consulting |
 | **Response** | Typically within 24 hours |
 
